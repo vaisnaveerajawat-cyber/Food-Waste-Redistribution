@@ -1,0 +1,391 @@
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+    "name": "Test Donor",
+    "email": "donortest1111@example.com",
+    "password": "Test123",
+    "role": "donor",
+    "phone": "9876543210",
+    "location": "Lucknow",
+    "organizationType": "restaurant"
+}
+###
+
+### Login with registered Donor
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "donor3@example.com",
+    "password": "Test123"
+}
+
+### Test protected API with JWT token
+GET http://localhost:8080/api/test/protected
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJkb25vcjNAZXhhbXBsZS5jb20iLCJpYXQiOjE3OTQwMjQ2OTEsImV4cCI6MTc5NDAyODI5MX0.mep4Cqw6xmyeHfeWxNl2gdG-ykdYbl6bOk6KG1_3JL6MtniMirA-aQcDO1Ia_i2O
+
+### Test DONOR role
+GET http://localhost:8080/api/test/donor
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJkb25vcjNAZXhhbXBsZS5jb20iLCJpYXQiOjE3OTQwMjQ3ODQsImV4cCI6MTc5NDAyODM4NH0.BsnyyVd-sHglLHjqpudZiEn-GIa40a-qCyWuQw7rb7y56Asx1ukKYF91q4Ibbx7a
+
+### Check DONOR cannot access NGO API
+GET http://localhost:8080/api/test/ngo
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuZ28xQGV4YW1wbGUuY29tIiwiaWF0IjoxNzk0MDI1MTIyLCJleHAiOjE3OTQwMjg3MjJ9.t8b95IDs6_XGB2ppZ3ijw_Ouo7fsGXQ73UCKhIqCXDYG5MoU5CvYo9ev5J8Fy5g9
+
+### Register NGO
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+    "name": "Test NGO",
+    "email": "ngo1@example.com",
+    "password": "Test123",
+    "role": "NGO"
+}
+
+### Login with NGO account
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "ngo1@example.com",
+    "password": "Test123"
+}
+
+### Check NGO cannot access DONOR API
+GET http://localhost:8080/api/test/donor
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJhZ2VudDFAZXhhbXBsZS5jb20iLCJpYXQiOjE3OTQxMTk2ODYsImV4cCI6MTc5NDEyMzI4Nn0.GeY31TJONauPk-CBnMkyxifJSeh98dEQdvhilOfoZcEfxppL8FqZ3ometm_l9v5_
+
+### Register Delivery Agent
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+    "name": "Test Agent",
+    "email": "agent1@example.com",
+    "password": "Test123",
+    "role": "DELIVERY_AGENT"
+}
+
+### Login with Delivery Agent
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "agent1@example.com",
+    "password": "Test123"
+}
+
+### Test DELIVERY_AGENT role
+GET http://localhost:8080/api/test/delivery-agent
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuZ28xQGV4YW1wbGUuY29tIiwiaWF0IjoxNzk0MTE5MTY1LCJleHAiOjE3OTQxMjI3NjV9.YZKpt7_h8Ppctx7Y_Jv2QfRHfIwQSosNsMhexEegL24ND7YX_Edw2N65xbyfHBCF
+
+### Check which user is logged in
+GET http://localhost:8080/api/test/protected
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJkb25vcnRlc3QxMTExQGV4YW1wbGUuY29tIiwiaWF0IjoxNzk0NDkxODAwLCJleHAiOjE3OTQ0OTU0MDB9.4t7Qg8mcbNw5HgANUOkNuOf6qngNRJbmdEyJYEV639_olK_YaBYoEv-9wJ8dWjjY 
+### Agent cannot access NGO API
+GET http://localhost:8080/api/test/ngo
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJhZ2VudDFAZXhhbXBsZS5jb20iLCJpYXQiOjE3OTQxMTk5ODksImV4cCI6MTc5NDEyMzU4OX0.xtUIhZMTTKd4JsB9eKKYD_Oby8A5E_u_Mc--e06uSzIIp0VqCdyShBAY8OuWMXy6
+
+### Test Donor Login
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "donortest1111@example.com",
+    "password": "Test123"
+}
+
+### Test Donor Role Access
+GET http://localhost:8080/api/test/donor
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJkb25vcnRlc3QxMTExQGV4YW1wbGUuY29tIiwiaWF0IjoxNzk0NDkxODAwLCJleHAiOjE3OTQ0OTU0MDB9.4t7Qg8mcbNw5HgANUOkNuOf6qngNRJbmdEyJYEV639_olK_YaBYoEv-9wJ8dWjjY 
+
+### Test Donor Cannot Access NGO API
+GET http://localhost:8080/api/test/ngo
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJkb25vcnRlc3QxMTExQGV4YW1wbGUuY29tIiwiaWF0IjoxNzk0NDkxODAwLCJleHAiOjE3OTQ0OTU0MDB9.4t7Qg8mcbNw5HgANUOkNuOf6qngNRJbmdEyJYEV639_olK_YaBYoEv-9wJ8dWjjY 
+
+### Test Donor Cannot Access Delivery Agent API
+GET http://localhost:8080/api/test/delivery-agent
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJkb25vcnRlc3QxMTExQGV4YW1wbGUuY29tIiwiaWF0IjoxNzk0NDkxODAwLCJleHAiOjE3OTQ0OTU0MDB9.4t7Qg8mcbNw5HgANUOkNuOf6qngNRJbmdEyJYEV639_olK_YaBYoEv-9wJ8dWjjY 
+
+### Register NGO
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+    "name": "Test NGO User",
+    "email": "ngotest1111@example.com",
+    "password": "Test123",
+    "role": "ngo",
+    "phone": "9876543211",
+    "location": "Lucknow",
+    "organizationType": "NGO",
+    "ngoName": "Helping Hands NGO"
+}
+
+### Test NGO Login
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "ngotest1111@example.com",
+    "password": "Test123"
+}
+
+### Test NGO Role Access
+GET http://localhost:8080/api/test/ngo
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuZ290ZXN0MTExMUBleGFtcGxlLmNvbSIsImlhdCI6MTc5NDQ5MjYzOSwiZXhwIjoxNzk0NDk2MjM5fQ.Hd229SNNZbVjjOzAfjKZ5vUFSI0J8uHyrs5sijWnFZwsn1CUNH7ziMjAhdIT6JSt
+
+### Test NGO Cannot Access Donor API
+GET http://localhost:8080/api/test/donor
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuZ290ZXN0MTExMUBleGFtcGxlLmNvbSIsImlhdCI6MTc5NDQ5MjYzOSwiZXhwIjoxNzk0NDk2MjM5fQ.Hd229SNNZbVjjOzAfjKZ5vUFSI0J8uHyrs5sijWnFZwsn1CUNH7ziMjAhdIT6JSt
+
+### Test NGO Cannot Access Delivery Agent API
+GET http://localhost:8080/api/test/delivery-agent
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuZ290ZXN0MTExMUBleGFtcGxlLmNvbSIsImlhdCI6MTc5NDQ5MjYzOSwiZXhwIjoxNzk0NDk2MjM5fQ.Hd229SNNZbVjjOzAfjKZ5vUFSI0J8uHyrs5sijWnFZwsn1CUNH7ziMjAhdIT6JSt
+
+### Register Delivery Agent
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+    "name": "Test Delivery Agent",
+    "email": "agenttest1111@example.com",
+    "password": "Test123",
+    "role": "delivery-agent",
+    "phone": "9876543212",
+    "location": "Lucknow"
+}
+
+### Test Delivery Agent Login
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "agenttest1111@example.com",
+    "password": "Test123"
+}
+
+### Test Delivery Agent Role Access
+GET http://localhost:8080/api/test/delivery-agent
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJhZ2VudHRlc3QxMTExQGV4YW1wbGUuY29tIiwiaWF0IjoxNzk0NDkzMDA4LCJleHAiOjE3OTQ0OTY2MDh9.g9cHUMuOsW3uk4r2G2x1AVcwEA95cI9kHwnE649_N6j3aCCtoZFsg5KfhoNFPAsw
+
+### Test Agent Cannot Access Donor API
+GET http://localhost:8080/api/test/donor
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJhZ2VudHRlc3QxMTExQGV4YW1wbGUuY29tIiwiaWF0IjoxNzk0NDkzMDA4LCJleHAiOjE3OTQ0OTY2MDh9.g9cHUMuOsW3uk4r2G2x1AVcwEA95cI9kHwnE649_N6j3aCCtoZFsg5KfhoNFPAsw
+
+### Test Agent Cannot Access NGO API
+GET http://localhost:8080/api/test/ngo
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJhZ2VudHRlc3QxMTExQGV4YW1wbGUuY29tIiwiaWF0IjoxNzk0NDkzMDA4LCJleHAiOjE3OTQ0OTY2MDh9.g9cHUMuOsW3uk4r2G2x1AVcwEA95cI9kHwnE649_N6j3aCCtoZFsg5KfhoNFPAsw
+
+### Post Food Donation
+POST http://localhost:8080/api/foods
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJkb25vcnRlc3QxMTExQGV4YW1wbGUuY29tIiwiaWF0IjoxNzk0NjU4MDk1LCJleHAiOjE3OTQ2NjE2OTV9.WOMLNny15QgR2T0CBrwXZZ_li6EE4AbL3jE5HPweONTPgoVkCZSWxwtK-2t4qtzD
+
+{
+    "foodName": "Veg Biryani",
+    "foodType": "VEG",
+    "quantity": 20,
+    "preparedTime": "2026-11-14T10:00:00",
+    "expiryTime": "2026-11-14T20:00:00",
+    "storageCondition": "Refrigerated",
+    "pickupLocation": "Lucknow"
+}
+
+### Get All Food Donations
+GET http://localhost:8080/api/foods
+
+### Register NGO
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+    "name": "Test NGO",
+    "email": "ngotest1111@example.com",
+    "phone": "9876543211",
+    "password": "Test123",
+    "location": "Lucknow",
+    "role": "NGO",
+    "ngoName": "Helping Hands NGO"
+}
+
+### NGO Login
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "ngotest1111@example.com",
+    "password": "Test123"
+}
+
+### NGO Request Food
+POST http://localhost:8080/api/food-requests
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuZ290ZXN0MTExMUBleGFtcGxlLmNvbSIsImlhdCI6MTc5NDY2MDMxNSwiZXhwIjoxNzk0NjYzOTE1fQ.bsiGYUGDYuqBj4YiLGjsQsTGDOPNl5WoAptoSnCn6ztUCBIgL06RUz1DpVv0EBDq
+
+{
+    "foodId": 1,
+    "requestedQuantity": 10
+}
+
+### Donor Incoming Requests
+GET http://localhost:8080/api/food-requests/incoming
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJkb25vcnRlc3QxMTExQGV4YW1wbGUuY29tIiwiaWF0IjoxNzk0NjYxMzEyLCJleHAiOjE3OTQ2NjQ5MTJ9.NdNfHfAonqcgKhAKqMWb0UyFZodpy780zWIJwymxGE2JPL9Hcu2h8C2S1LT2DR2f
+
+### Donor Accept Food Request
+PATCH http://localhost:8080/api/food-requests/1/decision
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJkb25vcnRlc3QxMTExQGV4YW1wbGUuY29tIiwiaWF0IjoxNzk0NjYyMDc5LCJleHAiOjE3OTQ2NjU2Nzl9.Y_I8iGeFcFlJOHh4ObmquWyBrHGUBSlCqU5ab3oK1UFIYYzTDZLERTpZl9NI15lj
+
+{
+    "decision": "ACCEPT"
+}
+
+### Check Available Food
+GET http://localhost:8080/api/foods
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJkb25vcnRlc3QxMTExQGV4YW1wbGUuY29tIiwiaWF0IjoxNzk0NjYyMDc5LCJleHAiOjE3OTQ2NjU2Nzl9.Y_I8iGeFcFlJOHh4ObmquWyBrHGUBSlCqU5ab3oK1UFIYYzTDZLERTpZl9NI15lj
+
+### NGO My Requests
+GET http://localhost:8080/api/food-requests/my-requests
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuZ290ZXN0MTExMUBleGFtcGxlLmNvbSIsImlhdCI6MTc5NDY2MjMzNiwiZXhwIjoxNzk0NjY1OTM2fQ.9F_ySAiyyDyHE9NbTgw7THYmOx_cjB6sLRwN7XJXzcksCaQ0Db3fbPwsPgahADvn
+
+### NGO My Requests
+GET http://localhost:8080/api/food-requests/my-requests
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuZ290ZXN0MTExMUBleGFtcGxlLmNvbSIsImlhdCI6MTc5NDY2MjU2NywiZXhwIjoxNzk0NjY2MTY3fQ.jxIbRt9ub6AAjPn75Dz2X9MjWJDPRVuSEtIDD1rwa9_LQOGbTzrh9tQDPoO1L2Ji
+
+### Create New Food Request
+POST http://localhost:8080/api/food-requests
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuZ290ZXN0MTExMUBleGFtcGxlLmNvbSIsImlhdCI6MTc5NDY2MjY3MSwiZXhwIjoxNzk0NjY2MjcxfQ.rgJTZCHHJaUawntPBEbLzNuN8NY2YJ_2AEZBRLLe4EcZ7Y24DLewRuAMo_cp6uSf
+
+{
+    "foodId": 1,
+    "requestedQuantity": 5
+}
+
+### Donor Reject Request
+PATCH http://localhost:8080/api/food-requests/2/decision
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJkb25vcnRlc3QxMTExQGV4YW1wbGUuY29tIiwiaWF0IjoxNzk0NjYyNzUyLCJleHAiOjE3OTQ2NjYzNTJ9.kYp0jXo-HcwIWMxtyg5yScvC_xZq5CQBl9LMXzcPBqxca7TsEZ696-vxAW5npLMD
+
+{
+    "decision": "REJECT"
+}
+
+### Check Food Quantity
+GET http://localhost:8080/api/foods
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJkb25vcnRlc3QxMTExQGV4YW1wbGUuY29tIiwiaWF0IjoxNzk0NjYyNzUyLCJleHAiOjE3OTQ2NjYzNTJ9.kYp0jXo-HcwIWMxtyg5yScvC_xZq5CQBl9LMXzcPBqxca7TsEZ696-vxAW5npLMD
+
+### Create food request - Need Delivery Agent
+POST http://localhost:8080/api/food-requests
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuZ290ZXN0MTExMUBleGFtcGxlLmNvbSIsImlhdCI6MTc5NDY2MzY0NCwiZXhwIjoxNzk0NjY3MjQ0fQ.9hJThU96X11hOd55ESSQdnhtcF8n_DBt2KApChyEtzv7XobPr-KWRnGNVktbwOl4
+
+{
+    "foodId": 1,
+    "requestedQuantity": 2,
+    "deliveryPreference": "NEED_DELIVERY_AGENT"
+}
+
+### Donor accepts food request
+PATCH http://localhost:8080/api/food-requests/3/decision
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJkb25vcnRlc3QxMTExQGV4YW1wbGUuY29tIiwiaWF0IjoxNzk0NjYzODQ4LCJleHAiOjE3OTQ2Njc0NDh9.C3ZS8MgFnzu_XPjkq0ibqZME9n62jUgz-Lp6AW4LX366S2eWM0c50TSCzRWQ2C9x
+
+{
+    "decision": "ACCEPT"
+}
+
+### Get Available Deliveries
+GET http://localhost:8080/api/deliveries/available
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJhZ2VudHRlc3QxMTExQGV4YW1wbGUuY29tIiwiaWF0IjoxNzk0NjY0NDgzLCJleHAiOjE3OTQ2NjgwODN9.QXxLqURDW-fXqiijgcbi8ejqU-uTAaYHOiUvmHSvg6WH61GMB20oUo4UDN_HU84g
+
+### Accept Delivery
+PATCH http://localhost:8080/api/deliveries/1/accept
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJhZ2VudHRlc3QxMTExQGV4YW1wbGUuY29tIiwiaWF0IjoxNzk0NjY0NDgzLCJleHAiOjE3OTQ2NjgwODN9.QXxLqURDW-fXqiijgcbi8ejqU-uTAaYHOiUvmHSvg6WH61GMB20oUo4UDN_HU84g
+
+### Get Donor OTP
+GET http://localhost:8080/api/deliveries/1/donor-otp
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJkb25vcnRlc3QxMTExQGV4YW1wbGUuY29tIiwiaWF0IjoxNzk0NjY0NTg5LCJleHAiOjE3OTQ2NjgxODl9.mznrVyymjsMDGXlUacFGlrefHMCGWdzLJ6k0WQGkhEBNm6YA5PNsvNE1uOQ-tIMP
+
+### Get NGO OTP
+GET http://localhost:8080/api/deliveries/1/ngo-otp
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuZ290ZXN0MTExMUBleGFtcGxlLmNvbSIsImlhdCI6MTc5NDY2NjAzMywiZXhwIjoxNzk0NjY5NjMzfQ.2dvEYXIDBmTDbOkuzjmsmU9TtCzoC0qoQW0DL9H6LCX67OfG1Tr_ngUbZWty1JGS
+### Verify Donor OTP
+PATCH http://localhost:8080/api/deliveries/1/verify-donor-otp
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJhZ2VudHRlc3QxMTExQGV4YW1wbGUuY29tIiwiaWF0IjoxNzk0NjY1Mjk3LCJleHAiOjE3OTQ2Njg4OTd9.VCJ-yUI8lPIrhve9SC-NjGwcl4A7h9UidPdH1HyDUkqpSxY8i5mhGPbMrym2Nqv0
+
+{
+    "otp": "397621"
+}
+
+### Verify NGO OTP
+PATCH http://localhost:8080/api/deliveries/1/verify-ngo-otp
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJhZ2VudHRlc3QxMTExQGV4YW1wbGUuY29tIiwiaWF0IjoxNzk0NjY2NDU5LCJleHAiOjE3OTQ2NzAwNTl9.SVx9MrL6RKeGSQNU7dTlP8HqNMZaimRy0Y4lN-tbp4VVQ-WWUhtlg2O4QzAiK5ua
+
+{
+    "otp": "909419"
+}
+
+### Test Self Pickup Request
+POST http://localhost:8080/api/food-requests
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuZ290ZXN0MTExMUBleGFtcGxlLmNvbSIsImlhdCI6MTc5NDY2NjYxNCwiZXhwIjoxNzk0NjcwMjE0fQ.mBLLUrMXssL8v4MJfaeZqJ7GkTm0e9uQkjlNQ6DH0PDzUJIfjoWj6k1_tVn7gyU5
+
+{
+    "foodId": 1,
+    "requestedQuantity": 1,
+    "deliveryPreference": "SELF_PICKUP"
+}
+
+### Accept Self Pickup Request
+PATCH http://localhost:8080/api/food-requests/4/decision
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJkb25vcnRlc3QxMTExQGV4YW1wbGUuY29tIiwiaWF0IjoxNzk0NjYzODQ4LCJleHAiOjE3OTQ2Njc0NDh9.C3ZS8MgFnzu_XPjkq0ibqZME9n62jUgz-Lp6AW4LX366S2eWM0c50TSCzRWQ2C9x
+
+{
+    "decision": "ACCEPT"
+}
+
+### Test My Deliveries
+GET http://localhost:8080/api/deliveries/my-deliveries
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJhZ2VudHRlc3QxMTExQGV4YW1wbGUuY29tIiwiaWF0IjoxNzk0NjY3MDc4LCJleHAiOjE3OTQ2NzA2Nzh9.sIYezn5__rYtDGaRQHPrI97Tw0nMaudBP-NEydoZz_77ZlFFfcsK8p0feV1XRoAG
+
+### Test Available Deliveries
+GET http://localhost:8080/api/deliveries/available
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJhZ2VudHRlc3QxMTExQGV4YW1wbGUuY29tIiwiaWF0IjoxNzk0NjY1ODM4LCJleHAiOjE3OTQ2Njk0Mzh9.fUENvDNN-3lh3Nj2W-aI61JvUoOkUXtXuBbozlReXCG0P00EbUPHT_8h87Pkra6Y
+
+### Test NGO My Requests
+GET http://localhost:8080/api/food-requests/my-requests
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJuZ290ZXN0MTExMUBleGFtcGxlLmNvbSIsImlhdCI6MTc5NDY2NzE3OCwiZXhwIjoxNzk0NjcwNzc4fQ.NwRuERkE4HYNzvxsG4E-SurLoaMgx1kVNVBTgPfj3OOPbCMDOXPYfYpC0353WqUB
+
+### Test Donor Incoming Requests
+GET http://localhost:8080/api/food-requests/incoming
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJkb25vcnRlc3QxMTExQGV4YW1wbGUuY29tIiwiaWF0IjoxNzk0NjY0NTg5LCJleHAiOjE3OTQ2NjgxODl9.mznrVyymjsMDGXlUacFGlrefHMCGWdzLJ6k0WQGkhEBNm6YA5PNsvNE1uOQ-tIMP
+
+### Test Available Food
+GET http://localhost:8080/api/foods
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJkb25vcnRlc3QxMTExQGV4YW1wbGUuY29tIiwiaWF0IjoxNzk0NjY0NTg5LCJleHAiOjE3OTQ2NjgxODl9.mznrVyymjsMDGXlUacFGlrefHMCGWdzLJ6k0WQGkhEBNm6YA5PNsvNE1uOQ-tIMP
+
+### Create Old Food For Scheduler Test
+POST http://localhost:8080/api/foods
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJkb25vcnRlc3QxMTExQGV4YW1wbGUuY29tIiwiaWF0IjoxNzk0NjY4MTE1LCJleHAiOjE3OTQ2NzE3MTV9.3CaCJOyoXGcK3fClewjgy87FuctyB6ukN8eEbNdLIRCsoCuM6BcbZwbHWQkIGnTr
+
+{
+    "foodName": "Old Test Food",
+    "foodType": "VEG",
+    "quantity": 5,
+    "preparedTime": "2026-11-14T15:00:00",
+    "expiryTime": "2026-11-14T22:00:00",
+    "storageCondition": "Refrigerated",
+    "pickupLocation": "Lucknow"
+}
+
+### Check All Food
+GET http://localhost:8080/api/foods
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJkb25vcjNAZXhhbXBsZS5jb20iLCJpYXQiOjE3OTQ2Njg3NzMsImV4cCI6MTc5NDY3MjM3M30.hyESQdoM7pat_3osdUyzo2lNV_bANUvoAFC92waZRV2ktNFBpbWxEMnf6Zct0kLC
