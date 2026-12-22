@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Track Donations - FoodShare</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        body {
+            background: #f4f7f4;
+        }
+
+        .track-donations-container {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .tracking-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .tracking-header h1 {
+            color: #246b45;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .tracking-header p {
+            color: #666;
+            font-size: 15px;
+        }
+
+        #tracking-list {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .track-donation-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+            border-left: 5px solid #29965c;
+        }
+
+        .food-title {
+            color: #246b45;
+            font-size: 23px;
+            margin-bottom: 18px;
+        }
+
+        .food-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .detail-box {
+            background: #f6f9f6;
+            padding: 12px;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .detail-box strong {
+            display: block;
+            color: #555;
+            margin-bottom: 5px;
+        }
+
+        .detail-box span {
+            color: #222;
+            overflow-wrap: anywhere;
+        }
+
+        .requests-heading {
+            color: #246b45;
+            border-bottom: 1px solid #e5e5e5;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            font-size: 19px;
+        }
+
+        .request-card {
+            background: #f8faf8;
+            border: 1px solid #e3eae3;
+            border-radius: 9px;
+            padding: 17px;
+            margin-bottom: 12px;
+        }
+
+        .request-card h3 {
+            color: #333;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .request-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .request-detail {
+            font-size: 13px;
+            color: #555;
+        }
+
+        .request-detail strong {
+            color: #333;
+        }
+
+        .status-label {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            background: #e8f5ec;
+            color: #267345;
+        }
+
+        .empty-message {
+            text-align: center;
+            background: white;
+            padding: 25px;
+            border-radius: 9px;
+            color: #666;
+        }
+
+        @media (max-width: 650px) {
+            .food-details,
+            .request-details {
+                grid-template-columns: 1fr;
+            }
+
+            .track-donation-card {
+                padding: 17px;
+            }
+
+            .tracking-header h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">FoodShare</div>
+
+        <div class="nav-links">
+            <a href="donor-dashboard.html">Dashboard</a>
+            <a href="login.html" onclick="localStorage.removeItem('token')">Logout</a>
+        </div>
+    </nav>
+
+    <div class="track-donations-container">
+
+        <div class="tracking-header">
+            <h1>Track Donations</h1>
+            <p>Track your food donations and NGO request updates in one place.</p>
+        </div>
+
+        <div id="tracking-list">
+            <p class="empty-message">Loading donation tracking details...</p>
+        </div>
+
+    </div>
+
+    <script src="js/script.js"></script>
+
+    <script>
+
+        async function loadDonationTracking() {
+
+            const trackingList = document.getElementById("tracking-list");
+
+            const token = localStorage.getItem("token");
+
+            if (!token) {
+                trackingList.innerHTML =
+                    '<p class="empty-message">Please login to track your donations.</p>';
+                return;
+            }
+
+            try {
+
+                const headers = {
+                    "Authorization": "Bearer " + token
+                };
+
+                const [foodResponse, requestResponse] = await Promise.all([
+
+                    fetch("http://localhost:8080/api/foods/my-donations", {
+                        headers: headers
+                    }),
+
+                    fetch("http://localhost:8080/api/food-requests/incoming", {
+                        headers: headers
+                    })
+
+                ]);
+
+                if (!foodResponse.ok || !requestResponse.ok) {
+                    trackingList.innerHTML =
+                        '<p class="empty-message">Unable to load tracking details. Please login again.</p>';
+                    return;
+                }
+
+                const foods = await foodResponse.json();
+                const requests = await requestResponse.json();
+
+                trackingList.innerHTML = "";
+
+                if (!foods || foods.length === 0) {
+                    trackingList.innerHTML =
+                        '<p class="empty-message">You have not posted any donations yet.</p>';
+                    return;
+                }
+
+                foods.forEach(food => {
+
+                    const foodRequests = requests.filter(
+                        request => Number(request.foodId) === Number(food.id)
+                    );
+
+                    const foodCard = document.createElement("div");
+                    foodCard.className = "track-donation-card";
+
+                    const foodHeading = document.createElement("h2");
+                    foodHeading.className = "food-title";
+                    foodHeading.textContent = food.foodName;
+
+                    foodCard.appendChild(foodHeading);
+
+                    const detailsContainer = document.createElement("div");
+                    detailsContainer.className = "food-details";
+
+                    const details = [
+                        ["Donation ID", food.id],
+                        ["Quantity", food.quantity + " meals"],
+                        ["Pickup Location", food.pickupLocation || "Not available"],
+                        ["Priority", food.priority || "Not assigned"],
+                        ["Food Status", food.status || "Unknown"]
+                    ];
+
+                    details.forEach(([label, value]) => {
+
+                        const box = document.createElement("div");
+                        box.className = "detail-box";
+
+                        const strong = document.createElement("strong");
+                        strong.textContent = label;
+
+                        const span = document.createElement("span");
+                        span.textContent = value;
+
+                        if (label === "Food Status" || label === "Priority") {
+                            span.className = "status-label";
+                        }
+
+                        box.appendChild(strong);
+                        box.appendChild(span);
+
+                        detailsContainer.appendChild(box);
+
+                    });
+
+                    foodCard.appendChild(detailsContainer);
+
+                    const requestHeading = document.createElement("h3");
+                    requestHeading.className = "requests-heading";
+                    requestHeading.textContent =
+                        "NGO Requests (" + foodRequests.length + ")";
+
+                    foodCard.appendChild(requestHeading);
+
+                    if (foodRequests.length === 0) {
+
+                        const message = document.createElement("p");
+                        message.className = "empty-message";
+                        message.textContent =
+                            "No NGO has requested this food yet.";
+
+                        foodCard.appendChild(message);
+
+                    } else {
+
+                        foodRequests.forEach(request => {
+
+                            const requestCard = document.createElement("div");
+                            requestCard.className = "request-card";
+
+                            const heading = document.createElement("h3");
+                            heading.textContent = "Request #" + request.requestId;
+
+                            requestCard.appendChild(heading);
+
+                            const requestDetails = document.createElement("div");
+                            requestDetails.className = "request-details";
+
+                            const deliveryPreference =
+                                request.deliveryPreference === "SELF_PICKUP"
+                                    ? "Self Pickup"
+                                    : request.deliveryPreference === "NEED_DELIVERY_AGENT"
+                                        ? "Need Delivery Agent"
+                                        : "Not specified";
+
+                            let deliveryStatus = request.deliveryStatus;
+
+                            if (!deliveryStatus) {
+
+                                if (
+                                    request.deliveryPreference === "SELF_PICKUP" &&
+                                    request.status === "COMPLETED"
+                                ) {
+                                    deliveryStatus = "Completed - Self Pickup";
+                                } else if (
+                                    request.deliveryPreference === "NEED_DELIVERY_AGENT"
+                                ) {
+                                    deliveryStatus = "Waiting for delivery update";
+                                } else {
+                                    deliveryStatus = "Not applicable";
+                                }
+
+                            }
+
+                            const requestData = [
+
+                                ["NGO", request.ngoName || "Not available"],
+
+                                ["NGO Location", request.ngoLocation || "Not available"],
+
+                                ["Requested Quantity",
+                                    request.requestedQuantity + " meals"],
+
+                                ["Request Date",
+                                    request.requestDate
+                                        ? new Date(request.requestDate).toLocaleString()
+                                        : "Not available"],
+
+                                ["Request Status", request.status || "Unknown"],
+
+                                ["Delivery Preference", deliveryPreference],
+
+                                ["Delivery Status", deliveryStatus]
+
+                            ];
+
+                            requestData.forEach(([label, value]) => {
+
+                                const item = document.createElement("div");
+                                item.className = "request-detail";
+
+                                const strong = document.createElement("strong");
+                                strong.textContent = label + ": ";
+
+                                const span = document.createElement("span");
+                                span.textContent = value;
+
+                                item.appendChild(strong);
+                                item.appendChild(span);
+
+                                requestDetails.appendChild(item);
+
+                            });
+
+                            requestCard.appendChild(requestDetails);
+                            foodCard.appendChild(requestCard);
+
+                        });
+
+                    }
+
+                    trackingList.appendChild(foodCard);
+
+                });
+
+            } catch (error) {
+
+                console.error("Tracking error:", error);
+
+                trackingList.innerHTML =
+                    '<p class="empty-message">Something went wrong while loading tracking details.</p>';
+
+            }
+
+        }
+
+        loadDonationTracking();
+
+    </script>
+
+</body>
+
+</html>

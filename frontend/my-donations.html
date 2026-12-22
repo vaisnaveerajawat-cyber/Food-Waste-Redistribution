@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Donations - FoodShare</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">FoodShare</div>
+
+        <div class="nav-links">
+            <a href="donor-dashboard.html">Dashboard</a>
+            <a href="login.html">Logout</a>
+        </div>
+    </nav>
+
+    <div class="donations-container">
+
+        <h1>My Donations</h1>
+
+        <p>View and manage the food donations you have posted.</p>
+
+        <div id="donations-list">
+
+            <p>Loading your donations...</p>
+
+        </div>
+
+    </div>
+
+    <script src="js/script.js"></script>
+
+    <script>
+
+        async function loadMyDonations() {
+
+            const donationsList = document.getElementById("donations-list");
+
+            const token = localStorage.getItem("token");
+
+            if (!token) {
+                donationsList.innerHTML = "<p>Please login to view your donations.</p>";
+                return;
+            }
+
+            try {
+
+                const response = await fetch("http://localhost:8080/api/foods/my-donations", {
+
+                    method: "GET",
+
+                    headers: {
+                        "Authorization": "Bearer " + token
+                    }
+
+                });
+
+                if (!response.ok) {
+
+                    donationsList.innerHTML = "<p>Unable to load donations. Please login again.</p>";
+
+                    return;
+                }
+
+                const donations = await response.json();
+
+                if (donations.length === 0) {
+
+                    donationsList.innerHTML = "<p>You have not posted any food donations yet.</p>";
+
+                    return;
+                }
+
+                donationsList.innerHTML = "";
+
+                donations.forEach(food => {
+
+                    const preparedTime = food.preparedTime
+                        ? new Date(food.preparedTime).toLocaleString()
+                        : "Not available";
+
+                    const expiryDate = food.expiryTime
+                        ? new Date(food.expiryTime)
+                        : null;
+
+                    const expiryTime = expiryDate
+                        ? expiryDate.toLocaleString()
+                        : "Not available";
+
+                    let remainingTime = "Not available";
+
+                    if (expiryDate) {
+
+                        const difference = expiryDate - new Date();
+
+                        if (difference <= 0) {
+
+                            remainingTime = "Expired";
+
+                        } else {
+
+                            const hours = Math.floor(difference / (1000 * 60 * 60));
+
+                            const minutes = Math.floor(
+                                (difference % (1000 * 60 * 60)) / (1000 * 60)
+                            );
+
+                            remainingTime = hours + " hours " + minutes + " minutes";
+
+                        }
+
+                    }
+
+                    const foodType = food.foodType
+                        ? food.foodType.toUpperCase()
+                        : "Not available";
+
+                    const priority = food.priority || "Not assigned";
+
+                    const status = food.status || "Unknown";
+
+                    const card = document.createElement("div");
+
+                    card.className = "donation-card";
+
+                    card.innerHTML = `
+
+                        <h2>${food.foodName || "Food Donation"}</h2>
+
+                        <p>
+                            <strong>Donation ID:</strong> ${food.id}
+                        </p>
+
+                        <p>
+                            <strong>Quantity:</strong> ${food.quantity} meals
+                        </p>
+
+                        <p>
+                            <strong>Food Type:</strong> ${foodType}
+                        </p>
+
+                        <p>
+                            <strong>Pickup Location:</strong> ${food.pickupLocation || "Not available"}
+                        </p>
+
+                        <p>
+                            <strong>Prepared Time:</strong> ${preparedTime}
+                        </p>
+
+                        <p>
+                            <strong>Expiry Time:</strong> ${expiryTime}
+                        </p>
+
+                        <p>
+                            <strong>Remaining Time:</strong> ${remainingTime}
+                        </p>
+
+                        <p>
+                            <strong>Priority:</strong> ${priority}
+                        </p>
+
+                        <p>
+                            <strong>Status:</strong> ${status}
+                        </p>
+
+                    `;
+
+                    donationsList.appendChild(card);
+
+                });
+
+            } catch (error) {
+
+                console.error("Error loading donations:", error);
+
+                donationsList.innerHTML = "<p>Something went wrong while loading donations.</p>";
+
+            }
+
+        }
+
+        loadMyDonations();
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Deliveries - FoodShare</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <nav>
+
+        <div class="logo">FoodShare</div>
+
+        <div class="nav-links">
+
+            <a href="delivery-dashboard.html">Dashboard</a>
+
+            <a href="login.html">Logout</a>
+
+        </div>
+
+    </nav>
+
+
+    <div class="my-deliveries-container">
+
+        <h1>My Deliveries</h1>
+
+        <p>View the deliveries assigned to you.</p>
+
+
+        <div class="my-delivery-card">
+
+           <h2 id="my-delivery-food">Rice and Dal</h2>
+
+        <p>
+            <strong>Quantity:</strong>
+            <span id="my-delivery-quantity">30 meals</span>
+        </p>
+
+        <p>
+            <strong>Pickup:</strong>
+            <span id="my-delivery-pickup">Donor Location</span>
+        </p>
+
+        <p>
+            <strong>Drop:</strong>
+            <span id="my-delivery-drop">Helping Hands NGO</span>
+        </p>
+            <p>
+                <strong>Status:</strong>
+                <span id="delivery-status">Pending</span>
+            </p>
+
+
+            <!-- PICKUP OTP -->
+
+            <div class="otp-section">
+
+                <p>
+                    <strong>Pickup OTP:</strong> 1234
+                </p>
+
+                <input
+                    type="text"
+                    id="pickup-otp"
+                    placeholder="Enter Pickup OTP"
+                >
+
+                <button
+                    id="verify-pickup-btn"
+                    class="delivery-btn"
+                >
+                    Verify Pickup
+                </button>
+
+            </div>
+
+
+
+            <div class="otp-section">
+
+                <p>
+                    <strong>Drop OTP:</strong> 5678
+                </p>
+
+                <input
+                    type="text"
+                    id="drop-otp"
+                    placeholder="Enter Drop OTP"
+                >
+
+                <button
+                    id="verify-drop-btn"
+                    class="delivery-btn"
+                >
+                    Verify Drop
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Post Food - FoodShare</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">FoodShare</div>
+
+        <div class="nav-links">
+            <a href="donor-dashboard.html">Dashboard</a>
+            <a href="login.html">Logout</a>
+        </div>
+    </nav>
+
+    <div class="post-food-container">
+
+        <h1>Post Surplus Food</h1>
+
+        <p>
+            Enter the details of the surplus food you want to redistribute.
+        </p>
+
+        <form id="food-form">
+
+            <label for="food-name">Food Name</label>
+            <input type="text" id="food-name"
+                   placeholder="e.g. Rice and Dal" required>
+
+            <label for="food-type">Food Type</label>
+            <select id="food-type" required>
+                <option value="">Select food type</option>
+                <option value="veg">Vegetarian</option>
+                <option value="non-veg">Non-Vegetarian</option>
+                <option value="vegan">Vegan</option>
+            </select>
+
+            <label for="quantity">Quantity</label>
+            <input type="number" id="quantity"
+                   placeholder="Enter quantity" min="1" required>
+
+            <label for="prepared-time">Prepared Time</label>
+            <input type="datetime-local" id="prepared-time" required>
+
+            <label for="expiry-time">Use-By / Expiry Time</label>
+            <input type="datetime-local" id="expiry-time" required>
+
+            <small id="expiry-error" style="color:red;"></small>
+
+            <label for="storage-condition">Storage Condition</label>
+            <select id="storage-condition" required>
+                <option value="">Select storage condition</option>
+                <option value="room-temperature">Room Temperature</option>
+                <option value="refrigerated">Refrigerated</option>
+                <option value="hot-held">Hot Held</option>
+            </select>
+
+            <label for="pickup-location">Pickup Location</label>
+            <input type="text" id="pickup-location"
+                   placeholder="Enter pickup location" required>
+
+            <button type="submit">Post Food</button>
+
+        </form>
+
+    </div>
+
+    <script src="js/script.js"></script>
+
+    <script>
+
+        const preparedInput = document.getElementById("prepared-time");
+        const expiryInput = document.getElementById("expiry-time");
+        const expiryError = document.getElementById("expiry-error");
+        const foodForm = document.getElementById("food-form");
+
+        // Update minimum expiry time whenever prepared time changes
+        preparedInput.addEventListener("change", function () {
+
+            expiryInput.min = preparedInput.value;
+
+            validateExpiry();
+
+        });
+
+        // Validate expiry time
+        expiryInput.addEventListener("change", validateExpiry);
+
+        function validateExpiry() {
+
+            expiryError.textContent = "";
+
+            if (!preparedInput.value || !expiryInput.value) {
+                expiryInput.setCustomValidity("");
+                return true;
+            }
+
+            const prepared = new Date(preparedInput.value);
+            const expiry = new Date(expiryInput.value);
+
+            if (expiry <= prepared) {
+
+                expiryInput.setCustomValidity(
+                    "Expiry time must be after prepared time."
+                );
+
+                expiryError.textContent =
+                    "Expiry time must be later than prepared time. Select the correct date and time.";
+
+                return false;
+
+            }
+
+            expiryInput.setCustomValidity("");
+
+            return true;
+        }
+
+        foodForm.addEventListener("submit", function (event) {
+
+            if (!validateExpiry()) {
+
+                event.preventDefault();
+                expiryInput.reportValidity();
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

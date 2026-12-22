@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - FoodShare</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="register-container">
+
+        <h1>Create Account</h1>
+
+        <p>Join FoodShare and help redistribute surplus food.</p>
+
+        <form id="register-form">
+
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Enter your name" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" placeholder="Enter your phone number" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Create a password" required>
+
+            <label for="location">Location</label>
+            <input type="text" id="location" placeholder="Enter your location" required>
+
+            <label for="role">Select Role</label>
+            <select id="role">
+                <option value="">Select your role</option>
+                <option value="donor">Donor</option>
+                <option value="ngo">NGO</option>
+                <option value="delivery-agent">Delivery Agent</option>
+            </select>
+
+            <label for="organization-type">Organization Type</label>
+
+<select id="organization-type">
+    <option value="">Select organization type</option>
+    <option value="restaurant">Restaurant</option>
+    <option value="hotel">Hotel</option>
+    <option value="hostel">Hostel</option>
+    <option value="college-canteen">College Canteen</option>
+    <option value="office-cafeteria">Office Cafeteria</option>
+    <option value="event-organizer">Event Organizer</option>
+    <option value="other">Other</option>
+</select>
+
+<label for="ngo-name">NGO Name</label>
+<input type="text" id="ngo-name" placeholder="Enter NGO name">
+
+            <button type="submit">Register</button>
+
+        </form>
+
+        <p class="login-text">
+            Already have an account?
+            <a href="#">Login</a>
+        </p>
+
+    </div>
+   <script src="js/script.js"></script>
+</body>
+</html>

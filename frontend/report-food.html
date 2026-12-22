@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Report Food Issue - FoodShare</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">FoodShare</div>
+
+        <div class="nav-links">
+            <a href="ngo-dashboard.html">Dashboard</a>
+            <a href="login.html">Logout</a>
+        </div>
+    </nav>
+
+    <div class="ngo-dashboard-container">
+
+        <h1>Report Food Issue</h1>
+
+        <p>
+            Select a food donation and report any quality or safety issue.
+        </p>
+
+        <div class="ngo-dashboard-card">
+
+            <form id="report-food-form">
+
+                <label for="food-select">Select Food:</label>
+
+                <select id="food-select" required>
+                    <option value="">Loading food donations...</option>
+                </select>
+
+                <br><br>
+
+                <label for="report-reason">Reason for Reporting:</label>
+
+                <textarea
+                    id="report-reason"
+                    rows="5"
+                    placeholder="Describe the food issue..."
+                    required></textarea>
+
+                <br><br>
+
+                <button type="submit" class="dashboard-btn">
+                    Submit Report
+                </button>
+
+            </form>
+
+            <p id="report-message"></p>
+
+        </div>
+
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

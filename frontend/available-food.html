@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Available Food - FoodShare</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">FoodShare</div>
+
+        <div class="nav-links">
+            <a href="ngo-dashboard.html">Dashboard</a>
+            <a href="login.html" onclick="localStorage.clear()">Logout</a>
+        </div>
+    </nav>
+
+    <div class="available-food-container">
+
+        <h1>Available Food</h1>
+
+        <p>View surplus food available from donors.</p>
+
+        <div id="food-list">
+            <p id="loading-message">Loading available food...</p>
+        </div>
+
+    </div>
+
+    <!-- REQUEST FOOD FORM -->
+
+    <div id="request-modal" style="display: none;">
+
+        <div class="request-form">
+
+            <h2>Request Food</h2>
+
+            <p id="selected-food-name"></p>
+
+            <form id="food-request-form">
+
+                <input type="hidden" id="request-food-id">
+
+                <label for="requested-quantity">
+                    Required Quantity:
+                </label>
+
+                <input
+                    type="number"
+                    id="requested-quantity"
+                    min="1"
+                    required
+                    placeholder="Enter quantity"
+                >
+
+                <label for="delivery-preference">
+                    Delivery Preference:
+                </label>
+
+                <select id="delivery-preference" required>
+
+                    <option value="">Select Delivery Option</option>
+
+                    <option value="SELF_PICKUP">
+                        Self Pickup
+                    </option>
+
+                    <option value="NEED_DELIVERY_AGENT">
+                        Need Delivery Agent
+                    </option>
+
+                </select>
+
+                <button type="submit">
+                    Submit Request
+                </button>
+
+                <button type="button" id="close-request-form">
+                    Cancel
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>

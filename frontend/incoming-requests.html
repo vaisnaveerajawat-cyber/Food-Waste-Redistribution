@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incoming Requests - FoodShare</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">FoodShare</div>
+
+        <div class="nav-links">
+            <a href="donor-dashboard.html">Dashboard</a>
+            <a href="login.html" onclick="localStorage.clear()">Logout</a>
+        </div>
+    </nav>
+
+    <div class="available-food-container">
+
+        <h1>Incoming Requests</h1>
+        <p>View and manage food requests received from NGOs.</p>
+
+        <div id="incoming-request-list">
+            <p>Loading incoming requests...</p>
+        </div>
+
+    </div>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
