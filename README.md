@@ -137,3 +137,13 @@ The main objective of FoodShare is to create a digital platform that helps reduc
 - Location-based food matching.
 - Improved delivery tracking.
 - Analytics dashboard for food redistribution.
+## Application Screenshots
+
+### Donor Dashboard
+![Donor Dashboard](frontend/screenshots/donor-dashboard.png)
+
+### NGO Dashboard
+![NGO Dashboard](frontend/screenshots/ngo-dashboard.png)
+
+### Delivery Agent Dashboard
+![Delivery Agent Dashboard](frontend/screenshots/delivery-dashboard.png)
